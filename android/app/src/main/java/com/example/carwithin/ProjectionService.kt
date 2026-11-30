@@ -134,6 +134,7 @@ class ProjectionService : Service() {
         source = session
         autoOutput = withInstrument
         session.attach(previewSurface)
+        if (output != null && !state.value.testPattern) session.enableInstrument(true)
         mutableState.update { it.copy(carLifeRunning = true, source = "等待 Car+ 的本机 CarLife 连接") }
         receiver.execute { session.link.connect(45_000) }
         if (autoOutput) prepareInstrument(canReconnect)
@@ -180,7 +181,15 @@ class ProjectionService : Service() {
         if (source !== session) return
         source = null
         autoOutput = false
-        if (!state.value.testPattern) {
+        // FZ3: keep the instrument session (heartbeat + Wi-Fi Direct) alive when only CarLife stops,
+        // so the dashboard stays in projection mode and the next CarLife start needs no official app.
+        val keepInstrument = output != null && !state.value.testPattern && state.value.model != InstrumentModel.TAILING &&
+            state.value.model != InstrumentModel.ZEEHO
+        if (keepInstrument) {
+            session.enableInstrument(false)
+            mutableState.update { it.copy(output = "CarLife 已停止，仪表会话保持中；再次启动 CarLife 即可继续") }
+            record("保持仪表会话（未发送 BYE，未断开 Wi-Fi Direct）")
+        } else if (!state.value.testPattern) {
             stopOutput()
             mutableState.update { it.copy(output = "投屏已停止") }
         }
