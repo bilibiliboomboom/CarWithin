@@ -4,7 +4,7 @@ package com.example.carwithin;
 public final class DeviceCatalog {
     private DeviceCatalog() {}
     public static boolean ninebotCandidate(String name) {
-        return name!=null && name.matches("DIRECT-9c4h[A-Za-z0-9]{4,16}");
+        return name!=null && name.matches("DIRECT-[A-Za-z0-9]{4,16}");
     }
     public static boolean zeehoCandidate(String name) {
         return name!=null && name.matches("ZEEHO-[A-Fa-f0-9]{6}");
