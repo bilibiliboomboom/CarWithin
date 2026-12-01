@@ -17,7 +17,7 @@ internal enum class InstrumentModel(val title: String, val profile: StreamProfil
     val supportsVehicleBle get() = this == NINEBOT_JPEG || this == NINEBOT_FIVE || this == NINEBOT_SEVEN
 
     fun matches(name: String?) = when (this) {
-        NINEBOT_SEVEN -> name?.matches(Regex("DIRECT-[A-Za-z0-9]{8}")) == true
+        NINEBOT_SEVEN -> name?.matches(Regex("DIRECT-[A-Za-z0-9]{4,16}")) == true
         TAILING -> DeviceCatalog.tailingCandidate(name)
         ZEEHO -> DeviceCatalog.zeehoCandidate(name)
         else -> DeviceCatalog.ninebotCandidate(name)
