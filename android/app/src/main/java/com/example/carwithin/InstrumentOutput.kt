@@ -38,7 +38,7 @@ internal enum class InstrumentModel(val title: String, val profile: StreamProfil
 
     fun matches(name: String?) = when (this) {
         NINEBOT_FIVE -> DeviceCatalog.ninebotFiveCandidate(name)
-        NINEBOT_SEVEN -> name?.matches(Regex("DIRECT-[A-Za-z0-9]{8}")) == true
+        NINEBOT_SEVEN -> name?.matches(Regex("DIRECT-[A-Za-z0-9]{4,16}")) == true
         TAILING -> DeviceCatalog.tailingCandidate(name)
         ZEEHO, ZEEHO_AE5I, ZEEHO_AE4I, ZEEHO_SEPLUS, ZEEHO_AE2 -> DeviceCatalog.zeehoCandidate(name)
         SHOUQU_43, SHOUQU_FIVE, SHOUQU_62 -> name?.startsWith("DIRECT-WJMT_", ignoreCase = true) == true ||
